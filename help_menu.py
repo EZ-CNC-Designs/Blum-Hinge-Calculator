@@ -1,17 +1,18 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-class HelpMenu(tk.Tk):
+class HelpMenu(tk.Toplevel):
     """Main application class."""
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.title('Help Menu')
+        self.geometry("400x300")
+        self.resizable(False,False)
+        self.open_help_menu()
 
     def open_help_menu(self):
         # Help window with instructions on how to use the program.
-        help_window = tk.Toplevel(self)
-        help_window.title("Help Menu")
-
-        help_label = ttk.Label(help_window, font=("Arial", 10), text="1.) Select the material."
+        help_label = ttk.Label(self, font=("Arial", 10), text="1.) Select the material."
                             '\n  -Weights are reference to what a 3/4" x 48" x 96" sheet weighs.'
                             "\n2.) Insert the width of the door (in inches)."
                             "\n3.) Insert the height of the door (in inches)."

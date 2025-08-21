@@ -1,17 +1,20 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-class ChangeLog(tk.Tk):
+class ChangeLog(tk.Toplevel):
     """Change log window."""
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.title('Change Log')
+        self.geometry("400x300")
+        self.resizable(False,False)
+        self.open_change_log()
+        
 
     def open_change_log(self):
             # Change log window to display the changes that were made to the program.
-            change_log = tk.Toplevel(self)
-            change_log.title("Change Log")
-
-            change_log_label = ttk.Label(change_log, font=("Arial", 10), text="Build 100 (Feb. 6, 2024)"
+           
+            change_log_label = ttk.Label(self, font=("Arial", 10), text="Build 100 (Feb. 6, 2024)"
                                         "\n -Initial calculator implemented."
 
                                         "\n\nBuild 101 (Mar. 28, 2024)"

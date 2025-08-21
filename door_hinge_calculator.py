@@ -117,12 +117,11 @@ class DoorHingeCalculatorMain(tk.Tk):
         return hinge_qty
     
     def open_help_menu(self):
-        help_menu = HelpMenu()
-        help_menu.open_help_menu()
+        HelpMenu(self)
 
     def open_change_log(self):
-        change_log = ChangeLog()
-        change_log.open_change_log()
+        ChangeLog(self)
+        
 
 if __name__ == "__main__":
     # Create an instance of the program with a main loop.
